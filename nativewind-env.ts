@@ -1,0 +1,2 @@
+/// <refernce types="nativewind/types" />
+
