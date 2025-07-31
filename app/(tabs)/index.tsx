@@ -27,14 +27,16 @@ export default function Index() {
                 ): (
                     <View>
                         <SearchBar
-                            onPress={() => router.push("/search")}
+                            onPress={() => {
+                                router.push("/search")
+                            }}
                             placeholder="Search for a movie"
                         />
 
                         <>
                             <Text className="text-lg text-white font-bold mt-5 mb-3">Latest Movies</Text>
 
-                            //Flatlist is Very commonly used in react native and has loads of props for styling how we want to display data
+                            {/* FlatList is very commonly used in React Native and has loads of props for styling how we want to display data */}
                             <FlatList data={movies}
                                       renderItem={({ item }) => (
                                           <MovieCard {...item}/>

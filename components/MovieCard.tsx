@@ -1,9 +1,13 @@
 import {View, Text, TouchableOpacity, Image} from 'react-native'
-import React from 'react'
 import {Link} from "expo-router";
 import {icons} from "@/constants/icons";
 
-const MovieCard = ({id, poster_path, title, vote_average, release_date} : Movie) => {
+const MovieCard = ({id,
+                       poster_path,
+                       title,
+                       vote_average,
+                       release_date,
+                   }: Movie) => {
     return (
         <Link href={`/movies/${id}`} asChild>
             <TouchableOpacity className="w-[30%]">
@@ -19,7 +23,7 @@ const MovieCard = ({id, poster_path, title, vote_average, release_date} : Movie)
 
                 <Text className="text-sm font-bold text-white mt-2" numberOfLines={2}>{title}</Text>
 
-                //View is react native version of div
+                {/*//View is react native version of div*/}
                 <View className="flex-row items-center justify-start gap-x-1">
                     <Image source={icons.star} className="size-4" />
                     <Text className="text-white text-xs font-bold">{Math.round(vote_average/2)}</Text>
