@@ -26,18 +26,20 @@ const Search = () => {
         const timeoutId = setTimeout(async () => {
             if (searchQuery.trim()) {
                 await loadMovies();
-                if(movies.length > 0 && movies?.[0]) {
-                    updateSearchCount(searchQuery, movies[0]);
-                }
             } else {
                 reset()
             }
         }, 500)
-        {/*this number 500 sets how long it waits before next keystroke and before it gives a result*/
-        }
-
+        {/*this number 500 sets how long it waits before next keystroke and before it gives a result*/}
         return () => clearTimeout(timeoutId);
     }, [searchQuery]);
+
+    useEffect(() => {
+        if(movies?.length > 0 && movies?.[0]) {
+        updateSearchCount(searchQuery, movies[0])
+        }
+    }, [movies])
+
     return (
         <SafeAreaView className="bg-primary flex-1">
             <Image source={images.bg} className="absolute w-full z-0 flex-1" resizeMode="cover"/>

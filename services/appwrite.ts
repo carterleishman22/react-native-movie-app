@@ -4,7 +4,7 @@ const db_id = process.env.EXPO_PUBLIC_APPWRITE_DB_ID!;
 const collection_id = process.env.EXPO_PUBLIC_APPWRITE_COLLECTION_ID!;
 
 const client = new Client()
-    .setEndpoint("https://cloud.appwrite.io/v1/")
+    .setEndpoint("https://cloud.appwrite.io/v1")
     .setProject(process.env.EXPO_PUBLIC_APPWRITE_PROJECT_ID!)
 
 const db = new Databases(client);
@@ -20,7 +20,9 @@ export const updateSearchCount = async (query: string, movie: Movie) => {
             const existingMovie = result.documents[0];
 
             await db.updateDocument(db_id, collection_id, existingMovie.$id, {count: existingMovie.count + 1});
+
         } else {
+
             await db.createDocument(db_id, collection_id, ID.unique(), {
                 searchTerm: query,
                 movie_id: movie.id,
@@ -35,4 +37,14 @@ export const updateSearchCount = async (query: string, movie: Movie) => {
         throw error;
     }
 
+}
+
+export const getTrendingMovies = async (): Promise<TrendingMovie[] | undefined> => {
+    try {
+        const result = await db.listDocuments(db_id, collection_id, [Query.limit(5),Query.orderDesc('count')])
+        return result.documents as unknown as TrendingMovie[];
+    } catch (error) {
+        console.log(error);
+        return undefined;
+    }
 }
