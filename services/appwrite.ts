@@ -36,7 +36,45 @@ export const updateSearchCount = async (query: string, movie: Movie) => {
         console.log(error);
         throw error;
     }
+}
 
+export const updateBookmark = async (movieId: number, isBookmarked: boolean) => {
+    try {
+        const result = await db.listDocuments(db_id, collection_id, [Query.equal('movie_id', movieId)])
+        if (result.documents.length > 0) {
+            const existingMovie = result.documents[0];
+            await db.updateDocument(db_id, collection_id, existingMovie.$id,{bookmarked: isBookmarked})
+        }
+        await db.updateDocument(db_id, collection_id, movieId.toString(),{bookmarked: isBookmarked})
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
+export const fetchBookmarkStatus = async ( movieId: number): Promise<boolean> => {
+    try {
+        const result = await db.listDocuments(db_id, collection_id, [Query.equal('movie_id', movieId)]);
+
+        if (result.documents.length > 0) {
+            return result.documents[0].bookmarked;
+        }
+        return false;
+    } catch (error) {
+        console.log(error);
+        throw error;
+    }
+}
+
+export const getBookmarkedMovies = async (): Promise<BookmarkedMovie[] | undefined> => {
+    try {
+        const result = await db.listDocuments(db_id,collection_id,[Query.equal('bookmarked', true)])
+        console.log(result.documents)
+        return result.documents as unknown as BookmarkedMovie[]
+    } catch (error) {
+        console.log("FAILED", error);
+        throw error;
+    }
 }
 
 export const getTrendingMovies = async (): Promise<TrendingMovie[] | undefined> => {

@@ -23,6 +23,13 @@ interface TrendingMovie {
   poster_url: string;
 }
 
+interface BookmarkedMovie {
+  movie_id: number;
+  title: string;
+  count: number;
+  poster_url: string;
+}
+
 interface MovieDetails {
   adult: boolean;
   backdrop_path: string | null;
@@ -69,9 +76,15 @@ interface MovieDetails {
   video: boolean;
   vote_average: number;
   vote_count: number;
+  bookmarked: boolean;
 }
 
 interface TrendingCardProps {
   movie: TrendingMovie;
+  index: number;
+}
+
+interface SavedCardProps {
+  movie: BookmarkedMovie;
   index: number;
 }

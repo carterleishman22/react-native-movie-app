@@ -36,11 +36,12 @@ export const fetchMovieDetails = async (movieId: string): Promise<MovieDetails> 
 
         if (!response.ok) {
             // @ts-ignore
-            throw new Error('Falied to fetch movie details', response.statusText);
+            throw new Error(`Falied to fetch movie details : ${response.statusText}`);
         }
 
         const data = await response.json();
-        return data.results;
+
+        return data;
     } catch (error) {
         console.log(error);
         throw error;
