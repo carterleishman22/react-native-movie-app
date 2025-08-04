@@ -49,6 +49,7 @@ export const updateBookmark = async (movieId: number, isBookmarked: boolean, mov
                 throw new Error('Missing movieData for new movie');
             }
             await db.createDocument(db_id, collection_id, ID.unique(), {
+                searchTerm: 'N/A',
                 movie_id: movieId,
                 bookmarked: isBookmarked,
                 count: 0,
