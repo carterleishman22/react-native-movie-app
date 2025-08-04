@@ -49,7 +49,7 @@ const movieDetails = () => {
                     <Image className="size-4" source={icons.star}/>
                     <Text className="text-white font-bold text-sm">{Math.round(movie?.vote_average ?? 0)}/10</Text>
                     <Text className="text-light-200 text-sm">{movie?.vote_count} votes</Text>
-                    <Bookmark currentlyMarked={movie?.bookmarked ?? false} movieId={movie?.id as number} />
+                    <Bookmark currentlyMarked={movie?.bookmarked ?? false} movieId={movie?.id as number} movieData={{ title: movie?.title, poster_path: movie?.poster_path as string }} />
                 </View>
                 <MovieInfo label="Overview" value={movie?.overview} />
                 <MovieInfo label="Genre" value={movie?.genres?.map((g) => g.name).join(' - ') || 'N/A'} />

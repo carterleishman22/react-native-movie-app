@@ -38,14 +38,27 @@ export const updateSearchCount = async (query: string, movie: Movie) => {
     }
 }
 
-export const updateBookmark = async (movieId: number, isBookmarked: boolean) => {
+export const updateBookmark = async (movieId: number, isBookmarked: boolean, movieData: Partial<Movie>) => {
     try {
         const result = await db.listDocuments(db_id, collection_id, [Query.equal('movie_id', movieId)])
         if (result.documents.length > 0) {
             const existingMovie = result.documents[0];
             await db.updateDocument(db_id, collection_id, existingMovie.$id,{bookmarked: isBookmarked})
+        } else {
+            if (!movieData) {
+                throw new Error('Missing movieData for new movie');
+            }
+            await db.createDocument(db_id, collection_id, ID.unique(), {
+                movie_id: movieId,
+                bookmarked: isBookmarked,
+                count: 0,
+                movieTitle: movieData.title ?? 'Unknown',
+                poster_url: movieData.poster_path
+                    ? `https://image.tmdb.org/t/p/w500${movieData.poster_path}`
+                    : '',
+            });
         }
-        await db.updateDocument(db_id, collection_id, movieId.toString(),{bookmarked: isBookmarked})
+
     } catch (error) {
         console.log(error);
         throw error;
@@ -66,11 +79,11 @@ export const fetchBookmarkStatus = async ( movieId: number): Promise<boolean> =>
     }
 }
 
-export const getBookmarkedMovies = async (): Promise<BookmarkedMovie[] | undefined> => {
+export const getBookmarkedMovies = async (): Promise<{movie:BookmarkedMovie[], numberSaved: number }> => {
     try {
         const result = await db.listDocuments(db_id,collection_id,[Query.equal('bookmarked', true)])
-        console.log(result.documents)
-        return result.documents as unknown as BookmarkedMovie[]
+        const numberSaved = result.documents.length
+        return {movie: result.documents as unknown as BookmarkedMovie[], numberSaved}
     } catch (error) {
         console.log("FAILED", error);
         throw error;

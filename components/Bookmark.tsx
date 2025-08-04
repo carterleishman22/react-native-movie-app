@@ -6,6 +6,7 @@ import {fetchBookmarkStatus, updateBookmark} from "@/services/appwrite";
 type Props = {
     currentlyMarked: boolean
     movieId: number
+    movieData?: Partial<Movie>;
 }
 
 const Bookmark = (props: Props) => {
@@ -29,7 +30,7 @@ const Bookmark = (props: Props) => {
             const newStatus = !bookmarked;
             setBookmarked(newStatus);
             try {
-                await updateBookmark(props.movieId, newStatus);
+                await updateBookmark(props.movieId, newStatus, props.movieData as Partial<Movie>);
             } catch (error) {
                 console.log(error);
                 throw error;

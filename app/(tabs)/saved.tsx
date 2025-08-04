@@ -1,15 +1,24 @@
 import {View, Text, SafeAreaView, Image, FlatList, ActivityIndicator} from 'react-native'
-import React from 'react'
+import React, {useCallback} from 'react'
 import {icons} from "@/constants/icons";
 import {images} from "@/constants/images";
 import MovieCard from "@/components/MovieCard";
 import useFetch from "@/services/useFetch";
 import {getBookmarkedMovies} from "@/services/appwrite";
 import SavedCard from "@/components/SavedCard";
+import {useFocusEffect} from "expo-router";
 
 const Saved = () => {
 
-    const {data: movies, loading: loading, error: error} = useFetch(getBookmarkedMovies)
+    const {data, loading: loading, error: error, refetch} = useFetch(getBookmarkedMovies)
+
+    const movies = data?.movie ?? [];
+
+    useFocusEffect(
+        useCallback(() => {
+            refetch(); // This ensures data is up-to-date every time the screen is focused
+        }, [])
+    );
 
     return (
         <SafeAreaView className="bg-primary flex-1">
@@ -47,7 +56,7 @@ const Saved = () => {
 
                               {!loading && !error &&
                                   movies?.length! > 0 && (
-                                      <Text className="text-xl text-white font-bold">
+                                      <Text className="text-xl text-white font-bold mt-5 mb-3">
                                           Saved movies: {" "}
                                       </Text>
                                   )
